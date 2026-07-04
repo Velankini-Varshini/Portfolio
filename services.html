@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Services — Varshini Priya</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .service-card {
+      background:var(--plum-mid);border:1px solid var(--plum-light);border-radius:var(--radius);
+      padding:2rem;transition:all var(--transition);position:relative;overflow:hidden;
+    }
+    .service-card::before {
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(135deg,rgba(123,94,167,.05),rgba(232,67,147,.03));
+      opacity:0;transition:opacity var(--transition);
+    }
+    .service-card:hover { transform:translateY(-6px);box-shadow:0 24px 60px rgba(123,94,167,.2);border-color:rgba(123,94,167,.4); }
+    .service-card:hover::before { opacity:1; }
+    .service-card h3{font-size:1.1rem;color:var(--offwhite);margin-bottom:0.6rem;}
+    .service-card p{font-size:0.85rem;color:var(--muted);line-height:1.7;margin-bottom:1.2rem;}
+    .service-list{list-style:none;display:flex;flex-direction:column;gap:0.4rem;}
+    .service-list li{font-size:0.8rem;color:var(--muted);display:flex;align-items:center;gap:0.5rem;}
+    .service-list li::before{content:'→';color:var(--violet-light);font-family:var(--font-mono);font-size:0.75rem;}
+
+    .process-step {
+      display:flex;gap:1.5rem;align-items:flex-start;padding:1.5rem 0;
+      border-bottom:1px solid var(--plum-light);
+    }
+    .process-step:last-child{border:none;}
+    .step-num{
+      font-family:var(--font-mono);font-size:2rem;font-weight:700;
+      background:linear-gradient(135deg,var(--violet),var(--rose));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+      flex-shrink:0;width:3rem;
+    }
+    .process-step h4{color:var(--offwhite);margin-bottom:0.4rem;}
+    .process-step p{color:var(--muted);font-size:0.85rem;line-height:1.6;}
+
+    .why-item{display:flex;gap:1rem;align-items:flex-start;padding:1.2rem;background:var(--plum-mid);border:1px solid var(--plum-light);border-radius:var(--radius);transition:all var(--transition);}
+    .why-item:hover{border-color:var(--violet);}
+    .why-icon{font-size:1.5rem;flex-shrink:0;}
+    .why-item h4{color:var(--offwhite);font-size:0.92rem;margin-bottom:0.25rem;}
+    .why-item p{color:var(--muted);font-size:0.8rem;line-height:1.5;}
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a href="index.html" class="navbar__logo">varshini<span class="dot">.</span><span class="ext">dev</span></a>
+    <ul class="navbar__links">
+      <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+      <li><a href="skills.html">Skills</a></li><li><a href="projects.html">Projects</a></li>
+      <li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="navbar__cta">Hire Me ↗</a>
+    <button class="navbar__ham" id="ham"><span></span><span></span><span></span></button>
+  </div>
+  <div class="navbar__mobile" id="mobile-menu">
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="skills.html">Skills</a>
+    <a href="projects.html">Projects</a><a href="services.html">Services</a><a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<div class="page-hero section--alt" style="overflow:hidden;">
+  <div class="orb" style="width:350px;height:350px;background:var(--violet);opacity:.1;top:-50px;right:0;"></div>
+  <div class="container" style="position:relative;z-index:1;">
+    <span class="section-label fade-up">04 — services</span>
+    <h1 class="fade-up delay-1">What I can <span class="gradient-text">do for you</span></h1>
+    <p class="fade-up delay-2">End-to-end digital services tailored to your project goals.</p>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section">
+  <div class="container">
+    <div class="grid-3">
+
+      <div class="service-card fade-up">
+        <div class="service-icon">⚡</div>
+        <h3>Full Stack Web Development</h3>
+        <p>Complete web applications from database design to polished front-end, using React.js and Node.js.</p>
+        <ul class="service-list">
+          <li>Responsive React.js front-ends</li>
+          <li>Node.js REST API development</li>
+          <li>Database integration</li>
+          <li>Performance optimization</li>
+          <li>Deployment &amp; hosting setup</li>
+        </ul>
+      </div>
+
+      <div class="service-card fade-up delay-1">
+        <div class="service-icon">🎨</div>
+        <h3>UI/UX Design</h3>
+        <p>User-centered design from wireframes to high-fidelity Figma prototypes with design systems.</p>
+        <ul class="service-list">
+          <li>User research &amp; wireframing</li>
+          <li>High-fidelity Figma prototypes</li>
+          <li>Design system creation</li>
+          <li>Mobile &amp; desktop UI</li>
+          <li>Design-to-code handoff</li>
+        </ul>
+      </div>
+
+      <div class="service-card fade-up delay-2">
+        <div class="service-icon">📱</div>
+        <h3>App Development</h3>
+        <p>Mobile application feature design and development with a strong focus on user experience.</p>
+        <ul class="service-list">
+          <li>Mobile app UI design</li>
+          <li>App feature development</li>
+          <li>UX flow design</li>
+          <li>Prototype &amp; demo apps</li>
+          <li>Cross-platform considerations</li>
+        </ul>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon">🤖</div>
+        <h3>ML Solutions</h3>
+        <p>Building predictive models and data-driven features using Python and classification algorithms.</p>
+        <ul class="service-list">
+          <li>Classification &amp; prediction models</li>
+          <li>Data preprocessing &amp; cleaning</li>
+          <li>Feature selection</li>
+          <li>Model evaluation &amp; tuning</li>
+          <li>Basic TensorFlow integration</li>
+        </ul>
+      </div>
+
+      <div class="service-card fade-up delay-1">
+        <div class="service-icon">🔷</div>
+        <h3>Frontend Development</h3>
+        <p>Pixel-perfect, responsive web interfaces with clean HTML/CSS/JS — fast and accessible.</p>
+        <ul class="service-list">
+          <li>Responsive HTML &amp; CSS</li>
+          <li>JavaScript interactivity</li>
+          <li>Landing pages &amp; portfolios</li>
+          <li>Component libraries</li>
+          <li>Cross-browser compatibility</li>
+        </ul>
+      </div>
+
+      <div class="service-card fade-up delay-2">
+        <div class="service-icon">🧩</div>
+        <h3>Tech Consultation</h3>
+        <p>Helping students and early-stage teams with project planning, tech stack choice, and DSA guidance.</p>
+        <ul class="service-list">
+          <li>Project architecture advice</li>
+          <li>Tech stack recommendation</li>
+          <li>DSA study guidance (Java/Python)</li>
+          <li>Code review &amp; refactoring</li>
+          <li>Learning roadmap planning</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section section--alt">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;">
+      <div class="fade-up">
+        <span class="section-label">how I work</span>
+        <h2 style="margin-bottom:2rem;">My Process</h2>
+        <div class="process-step">
+          <div class="step-num">01</div>
+          <div><h4>Discovery &amp; Planning</h4><p>Understanding your goals, target users, and technical requirements before writing a single line of code.</p></div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">02</div>
+          <div><h4>Design &amp; Prototype</h4><p>Creating wireframes and Figma prototypes to align on look and feel before development starts.</p></div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">03</div>
+          <div><h4>Build &amp; Iterate</h4><p>Developing in sprints with regular check-ins, ensuring the product evolves with your feedback.</p></div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">04</div>
+          <div><h4>Test &amp; Deliver</h4><p>Thorough testing, final polish, and clean handoff with documentation.</p></div>
+        </div>
+      </div>
+      <div class="fade-up delay-1">
+        <span class="section-label">why me</span>
+        <h2 style="margin-bottom:2rem;">Why Work With Me?</h2>
+        <div style="display:flex;flex-direction:column;gap:1rem;">
+          <div class="why-item"><div class="why-icon">🚀</div><div><h4>Fast &amp; Reliable</h4><p>Currently handling 4 internships simultaneously — I know how to deliver under pressure without dropping quality.</p></div></div>
+          <div class="why-item"><div class="why-icon">🎓</div><div><h4>Academically Strong</h4><p>9.27 GPA with IIT and Oracle certifications — I bring rigorous thinking to every project.</p></div></div>
+          <div class="why-item"><div class="why-icon">🌐</div><div><h4>End-to-End Capable</h4><p>From Figma prototype to deployed full-stack app — no need to juggle multiple freelancers.</p></div></div>
+          <div class="why-item"><div class="why-icon">💬</div><div><h4>Clear Communication</h4><p>Cambridge C2 certified — you'll always know exactly where things stand.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="text-align:center;">
+  <div class="container">
+    <div class="fade-up">
+      <h2 style="margin-bottom:1rem;">Ready to start a project?</h2>
+      <p style="color:var(--muted);margin-bottom:2rem;max-width:440px;margin-left:auto;margin-right:auto;">Drop me a message and I'll get back to you within 24 hours with a plan.</p>
+      <a href="contact.html" class="btn btn-primary">Get in Touch →</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="container"><p>© 2026 Velankini Varshini Priya Dasari · <a href="mailto:dvarshini6306@gmail.com">dvarshini6306@gmail.com</a></p></div></footer>
+<script src="js/script.js"></script>
+</body>
+</html>

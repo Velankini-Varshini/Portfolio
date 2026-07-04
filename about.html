@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — Varshini Priya</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .about-grid { display:grid;grid-template-columns:1fr 1.6fr;gap:4rem;align-items:start; }
+    @media(max-width:768px){ .about-grid{grid-template-columns:1fr;gap:2.5rem;} }
+
+    .avatar-card {
+      background:var(--plum-mid);border:1px solid var(--plum-light);
+      border-radius:var(--radius);overflow:hidden;position:sticky;top:100px;
+    }
+    .avatar-img {
+      width:100%;aspect-ratio:1;background:linear-gradient(135deg,var(--violet),var(--plum-light));
+      display:flex;align-items:center;justify-content:center;
+      font-family:var(--font-display);font-size:5rem;font-weight:800;
+      color:rgba(255,255,255,0.25);
+    }
+    .avatar-img img { width:100%;height:100%;object-fit:cover; }
+    .avatar-info { padding:1.5rem; }
+    .avatar-info h3 { font-size:1.15rem;margin-bottom:0.25rem; }
+    .avatar-info .role { color:var(--violet-light);font-size:0.85rem;font-family:var(--font-mono); }
+    .info-row { display:flex;justify-content:space-between;align-items:center;padding:0.6rem 0;border-bottom:1px solid var(--plum-light);font-size:0.82rem; }
+    .info-row:last-child { border:none; }
+    .info-row .key { color:var(--muted); }
+    .info-row .val { color:var(--offwhite);font-family:var(--font-mono);font-size:0.78rem; }
+    .lang-list { display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.3rem; }
+
+    .section-divider { height:1px;background:var(--plum-light);margin:2.5rem 0; }
+    .exp-badge {
+      display:inline-flex;align-items:center;gap:0.4rem;
+      padding:0.3rem 0.8rem;border-radius:999px;font-size:0.72rem;font-family:var(--font-mono);
+    }
+    .exp-badge.active { background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.3);color:#4ade80; }
+    .exp-badge.past  { background:rgba(123,94,167,.1);border:1px solid rgba(123,94,167,.3);color:var(--violet-light); }
+
+    .cert-grid { display:grid;grid-template-columns:1fr 1fr;gap:1rem; }
+    @media(max-width:500px){ .cert-grid{grid-template-columns:1fr;} }
+    .cert-card {
+      background:var(--plum-mid);border:1px solid var(--plum-light);border-radius:var(--radius-sm);
+      padding:1rem;display:flex;align-items:flex-start;gap:0.75rem;
+      transition:border-color var(--transition);
+    }
+    .cert-card:hover { border-color:var(--violet); }
+    .cert-icon { font-size:1.4rem;flex-shrink:0; }
+    .cert-card h4 { font-size:0.82rem;color:var(--offwhite);font-weight:500;margin-bottom:0.2rem; }
+    .cert-card p  { font-size:0.72rem;color:var(--muted); }
+
+    .workshop-item { display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--plum-light); }
+    .workshop-item:last-child{border:none;}
+    .workshop-dot { width:8px;height:8px;border-radius:50%;background:var(--rose);flex-shrink:0;margin-top:6px; }
+    .workshop-item p { font-size:0.88rem;color:var(--offwhite); }
+    .workshop-item span { font-size:0.75rem;color:var(--muted);font-family:var(--font-mono); }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a href="index.html" class="navbar__logo">varshini<span class="dot">.</span><span class="ext">dev</span></a>
+    <ul class="navbar__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="navbar__cta">Hire Me ↗</a>
+    <button class="navbar__ham" id="ham"><span></span><span></span><span></span></button>
+  </div>
+  <div class="navbar__mobile" id="mobile-menu">
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="skills.html">Skills</a>
+    <a href="projects.html">Projects</a><a href="services.html">Services</a><a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="page-hero" style="background:var(--plum);overflow:hidden;">
+  <div class="orb" style="width:400px;height:400px;background:var(--violet);opacity:.1;top:-100px;right:0;"></div>
+  <div class="container" style="position:relative;z-index:1;">
+    <span class="section-label fade-up">01 — about me</span>
+    <h1 class="fade-up delay-1">The person <span class="gradient-text">behind the code</span></h1>
+    <p class="fade-up delay-2">B.Tech CSE student • 4 concurrent internships • Hyderabad</p>
+  </div>
+</div>
+
+<!-- ABOUT CONTENT -->
+<section class="section">
+  <div class="container">
+    <div class="about-grid">
+
+      <!-- LEFT: avatar card -->
+      <div class="fade-up">
+        <div class="avatar-card">
+          <div class="avatar-img">
+            <img src="images/profile.jpg" alt="Varshini Priya" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+            <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;font-family:var(--font-display);font-size:5rem;font-weight:800;color:rgba(255,255,255,0.2);">VP</div>
+          </div>
+          <div class="avatar-info">
+            <h3>Velankini Varshini Priya</h3>
+            <p class="role">Full Stack Developer & UI/UX Designer</p>
+            <div style="margin-top:1.2rem;">
+              <div class="info-row">
+                <span class="key">Location</span>
+                <span class="val">Hyderabad, India</span>
+              </div>
+              <div class="info-row">
+                <span class="key">Degree</span>
+                <span class="val">B.Tech CSE (2028)</span>
+              </div>
+              <div class="info-row">
+                <span class="key">GPA</span>
+                <span class="val">9.27 / 10</span>
+              </div>
+              <div class="info-row">
+                <span class="key">Email</span>
+                <span class="val">dvarshini6306@gmail.com</span>
+              </div>
+              <div class="info-row">
+                <span class="key">Phone</span>
+                <span class="val">+91 7330711217</span>
+              </div>
+              <div class="info-row" style="flex-direction:column;align-items:flex-start;gap:0.5rem;">
+                <span class="key">Languages</span>
+                <div class="lang-list">
+                  <span class="chip">English (C2)</span>
+                  <span class="chip">Telugu</span>
+                  <span class="chip">Hindi</span>
+                  <span class="chip">French</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social -->
+        <div style="display:flex;gap:0.75rem;margin-top:1.2rem;flex-wrap:wrap;">
+          <a href="#" class="social-btn">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn
+          </a>
+          <a href="#" class="social-btn">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT: bio + education + internships + certs -->
+      <div>
+        <!-- Bio -->
+        <div class="fade-up">
+          <h2 style="margin-bottom:1rem;">Professional Summary</h2>
+          <p style="color:var(--muted);line-height:1.8;margin-bottom:1rem;">
+            I'm a motivated B.Tech CSE student with a strong proficiency in <strong style="color:var(--violet-light);">Java, Python, and Full Stack Web Development</strong>. Currently gaining hands-on experience through <strong style="color:var(--rose);">4 concurrent internships</strong> spanning web development, app development, and UI/UX design.
+          </p>
+          <p style="color:var(--muted);line-height:1.8;">
+            I'm passionate about building impactful tech solutions and have a proven record of delivering real-world projects. As a Distinguished Member of CSI and Class Representative, I combine technical excellence with strong leadership and collaboration skills.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.5rem;">
+            <span class="chip">React.js</span><span class="chip">Node.js</span><span class="chip">Python</span>
+            <span class="chip">Java</span><span class="chip">Figma</span><span class="chip">ML</span>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Education -->
+        <div class="fade-up">
+          <h3 style="margin-bottom:1.5rem;">Education</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.3rem;">
+                <h4 style="font-size:1rem;color:var(--offwhite);">B.Tech – Computer Science Engineering</h4>
+                <span class="exp-badge active">2024–2028</span>
+              </div>
+              <p style="color:var(--violet-light);font-size:0.88rem;margin-bottom:0.5rem;">Malla Reddy Engineering College for Women</p>
+              <p style="color:var(--muted);font-size:0.82rem;">GPA: <strong style="color:var(--amber);">9.27</strong> · Distinguished Member of CSI · Class Representative</p>
+            </div>
+            <div class="timeline-item">
+              <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.3rem;">
+                <h4 style="font-size:1rem;color:var(--offwhite);">Class XII – MPC with Computer Science</h4>
+                <span class="exp-badge past">May 2024</span>
+              </div>
+              <p style="color:var(--violet-light);font-size:0.88rem;margin-bottom:0.5rem;">St. Ann's High School (CISCE/ISC)</p>
+              <p style="color:var(--muted);font-size:0.82rem;"><strong style="color:var(--amber);">87%</strong> · Top 3 in class · Awarded for English &amp; Computer Science</p>
+            </div>
+            <div class="timeline-item" style="padding-bottom:0;">
+              <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.3rem;">
+                <h4 style="font-size:1rem;color:var(--offwhite);">Class X</h4>
+                <span class="exp-badge past">May 2022</span>
+              </div>
+              <p style="color:var(--violet-light);font-size:0.88rem;margin-bottom:0.5rem;">St. Ann's High School (ICSE)</p>
+              <p style="color:var(--muted);font-size:0.82rem;"><strong style="color:var(--amber);">90%</strong></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Internships -->
+        <div class="fade-up">
+          <h3 style="margin-bottom:1.5rem;">Current Internships <span style="color:var(--rose);font-size:0.75rem;font-family:var(--font-mono);">4 active</span></h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.3rem;">
+                <h4 style="font-size:0.95rem;color:var(--offwhite);">Website Development Intern (JavaScript)</h4>
+                <span class="exp-badge active">2026</span>
+              </div>
+              <p style="color:var(--violet-light);font-size:0.82rem;margin-bottom:0.35rem;">Robowik</p>
+              <p style="color:var(--muted);font-size:0.8rem;">Building responsive websites using JavaScript with focus on interactive UI components.</p>
+            </div>
+            <div class="timeline-item">
+              <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.3rem;">
+                <h4 style="font-size:0.95rem;color:var(--offwhite);">Web Development Intern</h4>
+                <span class="exp-badge active">2026</span>
+              </div>
+              <p style="color:var(--violet-light);font-size:0.82rem;margin-bottom:0.35rem;">3Skill</p>
+              <p style="color:var(--muted);font-size:0.8rem;">Developing and maintaining web features, collaborating in agile team environments.</p>
+            </div>
+            <div class="timeline-item">
+              <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.3rem;">
+                <h4 style="font-size:0.95rem;color:var(--offwhite);">App Development Intern</h4>
+                <span class="exp-badge active">2026</span>
+              </div>
+              <p style="color:var(--violet-light);font-size:0.82rem;margin-bottom:0.35rem;">SkillKraft</p>
+              <p style="color:var(--muted);font-size:0.8rem;">Designing and building mobile application features with focus on user experience.</p>
+            </div>
+            <div class="timeline-item" style="padding-bottom:0;">
+              <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.3rem;">
+                <h4 style="font-size:0.95rem;color:var(--offwhite);">Figma App Development Intern</h4>
+                <span class="exp-badge active">2026</span>
+              </div>
+              <p style="color:var(--violet-light);font-size:0.82rem;margin-bottom:0.35rem;">CodeIT Solutions</p>
+              <p style="color:var(--muted);font-size:0.8rem;">Creating high-fidelity prototypes and design systems using Figma for app development.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Certifications -->
+        <div class="fade-up">
+          <h3 style="margin-bottom:1.5rem;">Certifications</h3>
+          <div class="cert-grid">
+            <div class="cert-card"><div class="cert-icon">🎓</div><div><h4>Problem Solving Through C</h4><p>NPTEL – IIT Kanpur</p></div></div>
+            <div class="cert-card"><div class="cert-icon">🐍</div><div><h4>DSA Using Python</h4><p>NPTEL – IIT Madras</p></div></div>
+            <div class="cert-card"><div class="cert-icon">☕</div><div><h4>DSA Using Java</h4><p>NPTEL – IIT Kanpur</p></div></div>
+            <div class="cert-card"><div class="cert-icon">🔷</div><div><h4>Generative AI &amp; Cloud</h4><p>Oracle</p></div></div>
+            <div class="cert-card"><div class="cert-icon">🌐</div><div><h4>Data Science &amp; Analytics</h4><p>Cisco</p></div></div>
+            <div class="cert-card"><div class="cert-icon">🤖</div><div><h4>TATA Gen AI Simulation</h4><p>Forage</p></div></div>
+            <div class="cert-card"><div class="cert-icon">📝</div><div><h4>Cambridge C2 Proficiency</h4><p>English Certification</p></div></div>
+            <div class="cert-card"><div class="cert-icon">☁️</div><div><h4>Database Services</h4><p>Oracle Cloud</p></div></div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Workshops -->
+        <div class="fade-up">
+          <h3 style="margin-bottom:1.2rem;">Workshops &amp; Activities</h3>
+          <div class="workshop-item">
+            <div class="workshop-dot"></div>
+            <div><p>AI Fundamentals with TensorFlow – 2-day workshop</p><span>Malla Reddy Engineering College · Feb 2025</span></div>
+          </div>
+          <div class="workshop-item">
+            <div class="workshop-dot"></div>
+            <div><p>Smart India Hackathon Participant</p><span>National Level Hackathon</span></div>
+          </div>
+          <div class="workshop-item">
+            <div class="workshop-dot"></div>
+            <div><p>T-Works Workshop Attendee</p><span>Telangana's flagship prototyping hub</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="container"><p>© 2026 Velankini Varshini Priya Dasari · <a href="mailto:dvarshini6306@gmail.com">dvarshini6306@gmail.com</a></p></div></footer>
+<script src="js/script.js"></script>
+</body>
+</html>
